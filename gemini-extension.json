@@ -1,10 +1,10 @@
 {
-  "name": "opencabinet",
-  "version": "1.5.1",
-  "description": "Cloud kitchen cabinet layout solver, 2D plan previews, catalog finish edits, and retail quote estimates.",
+  "name": "cabinet-x",
+  "version": "2.0.0",
+  "description": "AI kitchen & cabinet layout solver, 3D design editor, retail quoting, and sales assistant.",
   "mcpServers": {
-    "opencabinet": {
-      "httpUrl": "https://opencabinetai.com/api/sales-mcp",
+    "cabinetx": {
+      "httpUrl": "https://cabinetx.app/api/sales-mcp",
       "oauth": {
         "enabled": true
       }

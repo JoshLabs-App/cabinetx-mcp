@@ -1,13 +1,16 @@
 ---
-name: opencabinet
-description: Generate cloud kitchen cabinet designs from measurements or sketches, edit authorized cloud designs, and manage customer sales follow-ups via OpenCabinet Remote MCP + OAuth 2.1 (powered by Cabinet-X).
+name: cabinet-x
+description: Generate cloud kitchen cabinet designs from measurements or sketches, edit authorized cloud designs, and manage customer sales follow-ups via Cabinet-X Remote MCP + OAuth 2.1.
 ---
 
-# OpenCabinet Cloud MCP (`https://opencabinetai.com/api/sales-mcp`)
+# Cabinet-X Cloud MCP (`https://cabinetx.app/api/sales-mcp`)
 
-OpenCabinet (powered by Cabinet-X) runs as a remote Streamable HTTP MCP server in the cloud using OAuth 2.1 + PKCE. No desktop helper or open browser tab is required.
+Cabinet-X runs as a remote Streamable HTTP MCP server in the cloud using OAuth 2.1 + PKCE. No desktop helper or open browser tab is required.
 
 ## Core Workflows
+
+0. **Collect Kitchen Measurements (`cabinetx_measure_form`)**
+   - When the user asks to design a kitchen without giving room dimensions or a sketch, call `cabinetx_measure_form` first to present the guided kitchen measure form.
 
 1. **Generate a New Kitchen Design from Measurements or Sketches (`cabinetx_cloud_generate`)**
    - Requires OAuth scopes `sales:read`, `design:read`, and `design:write`.

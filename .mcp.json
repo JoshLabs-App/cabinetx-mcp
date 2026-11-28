@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "opencabinet": {
-      "url": "https://opencabinetai.com/api/sales-mcp"
+    "cabinetx": {
+      "url": "https://cabinetx.app/api/sales-mcp"
     }
   }
 }

@@ -1,13 +1,13 @@
 {
-  "name": "opencabinet",
-  "version": "1.5.1",
-  "description": "Create cloud kitchen cabinet projects from measurements or sketches, generate layouts via server solver, preview 2D plans and retail quote estimates, and edit catalog finishes.",
+  "name": "cabinet-x",
+  "version": "2.0.0",
+  "description": "AI kitchen & cabinet layout solver, 3D design editor, retail quoting, and sales assistant.",
   "author": {
-    "name": "OpenCabinet (Cabinet-X)",
+    "name": "Cabinet-X",
     "email": "hello@cabinetx.app",
-    "url": "https://opencabinetai.com"
+    "url": "https://cabinetx.app"
   },
-  "homepage": "https://opencabinetai.com/",
+  "homepage": "https://cabinetx.app/mcp/",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "cabinetry",
@@ -16,5 +16,5 @@
     "quotes",
     "mcp"
   ],
-  "logo": "assets/icon.png"
+  "logo": "assets/logo.png"
 }
