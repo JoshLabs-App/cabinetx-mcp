@@ -1,0 +1,41 @@
+{
+  "shape": "U",
+  "ceiling": 108,
+  "walls": [
+    {
+      "name": "A",
+      "length": 120
+    },
+    {
+      "name": "B",
+      "length": 168
+    },
+    {
+      "name": "C",
+      "length": 120
+    }
+  ],
+  "windows": [
+    {
+      "wall": "B",
+      "from": 60,
+      "width": 48
+    }
+  ],
+  "sink": {
+    "wall": "B",
+    "center": 84
+  },
+  "range": {
+    "wall": "A",
+    "center": 60
+  },
+  "fridge": {
+    "wall": "C",
+    "center": 18,
+    "side": "R"
+  },
+  "wants": [
+    "island"
+  ]
+}
