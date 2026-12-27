@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: Syntax and JSON validity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JSON files
+        run: |
+          python3 - << 'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').rglob('*.json'):
+              if 'node_modules' in p.parts: continue
+              try: json.loads(p.read_text(encoding='utf-8'))
+              except Exception as e: bad.append(f'{p}: {e}')
+          print('\n'.join(bad) if bad else 'all JSON valid')
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Python syntax check
+        run: |
+          if find . -name '*.py' -not -path './node_modules/*' | grep -q .; then
+            python3 -m compileall -q .
+          fi
+      - name: JavaScript syntax check
+        run: |
+          find . \( -name '*.js' -o -name '*.mjs' \) -not -path './node_modules/*' -print0 |
+            xargs -0 -r -n1 node --check
